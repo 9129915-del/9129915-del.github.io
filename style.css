@@ -24,6 +24,28 @@ main {
   gap: clamp(32px, 5vw, 80px);
 }
 
+.portfolio-main {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.portfolio-image-wrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.portfolio-image {
+  width: 100%;
+  max-width: 560px;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  display: block;
+  border-radius: 16px;
+  background: #ca0101;
+  padding: 32px;
+  box-shadow: 0 12px 32px rgba(167, 0, 0, 0.3);
+}
+
 .sidebar {
   width: 100%;
 }
@@ -93,9 +115,9 @@ h2 {
 }
 
 #interests li:hover {
-  background: #040000;
-  color: #fff;
-  border-color: #000;
+  background: #e9dd35;
+  color: #ca0101;
+  border-color: #ca0101;
   transform: translateY(-2px);
 }
 
@@ -163,4 +185,94 @@ nav h1 {
 .nav-li a:hover {
   background: #f24343;
   color: #f7cc3e;
+}
+
+/* Portfolio styles */
+.content h1 {
+  color: #ff4a4a;
+}
+
+.content h3 {
+  color: #ff4a4a;
+}
+#portfolio {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#portfolio li {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+#portfolio a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-decoration: none;
+  color: #e9dd35;
+  padding: 16px 20px;
+  font-size: 1.1rem;
+  font-weight: 500;
+  background: #ca0101;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+#portfolio a:hover {
+  background: #e9dd35;
+  color: #ca0101;
+  transform: translateX(4px);
+}
+
+#portfolio a::after {
+  content: "->";
+  font-size: 0.85rem;
+  opacity: 0.4;
+  transition: opacity 0.25s ease;
+  white-space: nowrap;
+}
+
+#portfolio a:hover::after {
+  opacity: 1;
+}
+
+@media (max-width: 760px) {
+  #all-contents {
+    padding: 24px 20px;
+  }
+
+  nav {
+    align-items: flex-start;
+    gap: 16px;
+    flex-direction: column;
+    margin-bottom: 32px;
+  }
+
+  main,
+  .portfolio-main {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .portfolio-main .content {
+    order: 1;
+  }
+
+  .portfolio-image-wrap {
+    order: 2;
+  }
+
+  #portfolio a {
+    font-size: 1rem;
+  }
 }
