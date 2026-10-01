@@ -99,7 +99,7 @@ $(function () {
     // Cannons from the right
     createCannon("right", 200, 2000);
     createCannon("right", 700, 2000);
-    createCannon("right", 550, 500);
+    createCannon("right", 565, 500);
 
     // cannons from the left
 
